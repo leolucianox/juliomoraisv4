@@ -1,46 +1,45 @@
 import Hero from "@/components/sections/hero";
 import Ticker from "@/components/ticker";
-import Location from "@/components/sections/location";
-import AllInclusive from "@/components/sections/all-inclusive";
-import OurSpaces from "@/components/sections/our-spaces";
+import AboutPreview from "@/components/sections/about-preview";
 import Social from "@/components/sections/social";
-import NewsletterSection from "@/components/newsletter-section";
+import TrabalhosGallery from "@/components/sections/trabalhos/trabalhos-gallery";
+import Location from "@/components/sections/location";
 import Footer from "@/components/sections/footer";
 
 export default function Home() {
   return (
     <main className="flex flex-col gap-3 p-3">
       <Hero />
-      <Location />
+      <AboutPreview />
       <Ticker
-        bg="#ee5a6a"
-        color="#1a3688"
+        bg="#9c1c1c"
+        color="#f0f0f0"
         items={[
-          "24/7 Security",
-          "Fast and reliable maintenance",
-          "Smart living",
-          "Social areas",
-          "Private kitchen & bathroom",
+          "Old school tradicional",
+          "Black work",
+          "Blackout",
+          "Cover-up",
+          "Flash disponível",
+          "Peças autorais",
         ]}
       />
-      <AllInclusive />
+      <Social />
       <Ticker
-        bg="#e5392a"
-        color="#f4e9e1"
+        bg="#9c1c1c"
+        color="#f0f0f0"
         items={[
-          "Home",
-          "Smart living",
-          "Social areas",
-          "Private kitchen & bathroom",
-          "24/7 Security",
-          "Fast and reliable maintenance",
+          "Traço firme",
+          "Preto absoluto",
+          "8 anos de estrada",
+          "São Paulo",
+          "Hora marcada",
+          "Sem pressa",
         ]}
         duration={26}
       />
-      <OurSpaces />
-      <Social />
+      <TrabalhosGallery />
+      <Location />
       <div className="h-4" />
-      <NewsletterSection />
       <Footer />
     </main>
   );

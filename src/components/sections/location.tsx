@@ -10,8 +10,8 @@ const fadeUp = {
 export default function Location() {
   return (
     <section
-      className="relative w-full overflow-hidden rounded-[32px] flex flex-col lg:flex-row lg:h-[calc(100vh-24px)]"
-      style={{ backgroundColor: "#f5c500", scrollSnapAlign: "start" }}
+      className="relative w-full overflow-hidden flex flex-col lg:flex-row lg:h-[calc((100vh-24px)*0.6)]"
+      style={{ backgroundColor: "#111111", scrollSnapAlign: "start", borderRadius: "4px" }}
     >
       {/* Left: Text */}
       <motion.div
@@ -23,10 +23,10 @@ export default function Location() {
       >
         <motion.div variants={fadeUp} className="mb-8">
           <span
-            className="inline-flex items-center gap-2 rounded-full px-5 py-2 text-[14px] font-bold"
-            style={{ backgroundColor: "#f4e9e1" }}
+            className="inline-flex items-center gap-2 px-4 py-2 text-[13px] font-bold"
+            style={{ backgroundColor: "rgba(255,255,255,0.06)", color: "#888888", borderRadius: "4px", fontFamily: "var(--font-mono)" }}
           >
-            Locations
+            Onde estou
           </span>
         </motion.div>
 
@@ -35,58 +35,58 @@ export default function Location() {
           className="leading-[0.98] mb-6"
           style={{
             fontFamily: "var(--font-display)",
-            fontSize: "clamp(42px, 4.6vw, 68px)",
+            fontSize: "clamp(32px, 3.5vw, 52px)",
             fontWeight: 800,
+            color: "#f0f0f0",
           }}
         >
-          Where your everyday just works
+          Visite o estúdio
         </motion.h2>
 
         <motion.p
           variants={fadeUp}
-          className="text-black/70 mb-10 leading-relaxed"
-          style={{ fontSize: "clamp(16px, 1.1vw, 19px)", maxWidth: "380px" }}
+          className="leading-relaxed mb-10"
+          style={{ fontSize: "clamp(16px, 1.1vw, 19px)", maxWidth: "380px", color: "#888888" }}
         >
-          Wake up, step out, you&rsquo;re there. Campus, classes, nights out — all
-          within easy reach. No time wasted. Because at Round, location isn&rsquo;t
-          random. It&rsquo;s chosen to match your rhythm and make life work better.
+          Estúdio próprio na Vila Madalena, São Paulo. Chega com a ideia — ou sem ela — e sai com uma tatuagem que vai durar a vida toda.
         </motion.p>
 
-        <motion.p variants={fadeUp} className="text-[15px] font-bold text-black/60 mb-4">
-          Explore what&rsquo;s near
+        <motion.p variants={fadeUp} className="text-[15px] font-bold mb-4" style={{ color: "rgba(255,255,255,0.3)", fontFamily: "var(--font-mono)" }}>
+          Horário de atendimento
         </motion.p>
 
         <motion.div variants={fadeUp} className="flex items-center gap-3">
           <button
-            className="flex-1 rounded-full px-4 py-2.5 text-[14px] font-bold border-2 border-black whitespace-nowrap"
-            style={{ backgroundColor: "transparent" }}
+            className="flex-1 px-4 py-2.5 text-[14px] font-bold whitespace-nowrap"
+            style={{ backgroundColor: "transparent", border: "1px solid rgba(255,255,255,0.15)", color: "#f0f0f0", borderRadius: "4px" }}
           >
-            Coming soon
+            Ter–Sáb, 11h–20h
           </button>
-          <button
-            className="flex-1 rounded-full px-4 py-2.5 text-[14px] font-bold text-white whitespace-nowrap"
-            style={{ backgroundColor: "#e5392a" }}
+          <a
+            href="/contato"
+            className="flex-1 px-4 py-2.5 text-[14px] font-bold whitespace-nowrap text-center"
+            style={{ backgroundColor: "#9c1c1c", color: "#f0f0f0", borderRadius: "4px" }}
           >
-            Move-in ready
-          </button>
+            Entre em contato
+          </a>
         </motion.div>
       </motion.div>
 
       {/* Right: Map */}
-      <div className="flex-1 relative overflow-hidden m-3 rounded-[24px] min-h-[300px] lg:min-h-0">
+      <div className="flex-1 relative overflow-hidden m-3 min-h-[300px] lg:min-h-0" style={{ borderRadius: "4px" }}>
         <svg
           className="absolute inset-0 w-full h-full"
           viewBox="0 0 600 700"
           preserveAspectRatio="xMidYMid slice"
         >
-          <rect width="600" height="700" fill="#f59e0b" />
+          <rect width="600" height="700" fill="#0d0d0d" />
           {Array.from({ length: 24 }).map((_, i) => (
             <line key={`h-${i}`} x1="0" y1={20 + i * 30} x2="600" y2={20 + i * 30}
-              stroke="#fff" strokeWidth={i % 5 === 0 ? 2 : 0.8} opacity="0.5" />
+              stroke="#fff" strokeWidth={i % 5 === 0 ? 1 : 0.5} opacity="0.06" />
           ))}
           {Array.from({ length: 20 }).map((_, i) => (
             <line key={`v-${i}`} x1={15 + i * 31} y1="0" x2={15 + i * 31} y2="700"
-              stroke="#fff" strokeWidth={i % 4 === 0 ? 2 : 0.8} opacity="0.5" />
+              stroke="#fff" strokeWidth={i % 4 === 0 ? 1 : 0.5} opacity="0.06" />
           ))}
           {[
             [50, 60, 95, 50], [180, 60, 80, 50], [300, 60, 105, 50], [440, 60, 90, 50],
@@ -96,26 +96,26 @@ export default function Location() {
             [50, 450, 80, 52], [180, 450, 120, 52], [350, 450, 95, 52],
             [50, 555, 110, 48], [210, 555, 95, 48], [355, 555, 100, 48],
           ].map(([x, y, w, h], i) => (
-            <rect key={i} x={x} y={y} width={w} height={h} fill="#fff" opacity="0.22" rx="5" />
+            <rect key={i} x={x} y={y} width={w} height={h} fill="#fff" opacity="0.04" rx="3" />
           ))}
           {/* Highlighted district */}
           <path d="M310 250 L420 250 L420 360 L355 360 L355 320 L310 320 Z"
-            fill="#1a3688" opacity="0.18" />
+            fill="#9c1c1c" opacity="0.1" />
         </svg>
 
         {/* Pin */}
         <div className="absolute" style={{ top: "36%", left: "52%" }}>
           <div
-            className="flex items-center gap-1.5 rounded-full px-4 py-2 text-white text-[14px] font-bold shadow-xl"
-            style={{ backgroundColor: "#1a3688" }}
+            className="flex items-center gap-1.5 px-4 py-2 text-[14px] font-bold shadow-xl"
+            style={{ backgroundColor: "#9c1c1c", color: "#f0f0f0", borderRadius: "4px" }}
           >
-            <svg width="10" height="13" viewBox="0 0 10 14" fill="white">
+            <svg width="10" height="13" viewBox="0 0 10 14" fill="#f0f0f0">
               <path d="M5 0C2.2 0 0 2.2 0 5c0 3.8 5 9 5 9s5-5.2 5-9c0-2.8-2.2-5-5-5zm0 7c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z" />
             </svg>
-            Units Crestfield
+            Estúdio Julio Morais
           </div>
-          <div className="w-0.5 h-4 mx-auto" style={{ backgroundColor: "#1a3688" }} />
-          <div className="w-3 h-3 rounded-full border-2 border-white mx-auto" style={{ backgroundColor: "#1a3688" }} />
+          <div className="w-0.5 h-4 mx-auto" style={{ backgroundColor: "#9c1c1c" }} />
+          <div className="w-3 h-3 mx-auto" style={{ backgroundColor: "#9c1c1c", borderRadius: "2px" }} />
         </div>
       </div>
     </section>

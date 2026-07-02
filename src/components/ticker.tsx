@@ -9,40 +9,36 @@ interface TickerProps {
   duration?: number;
 }
 
-const Flower = ({ color }: { color: string }) => (
-  <svg width="13" height="13" viewBox="0 0 12 12" className="mx-3 flex-shrink-0">
-    <g fill={color}>
-      <circle cx="6" cy="2.4" r="2" />
-      <circle cx="6" cy="9.6" r="2" />
-      <circle cx="2.4" cy="6" r="2" />
-      <circle cx="9.6" cy="6" r="2" />
-      <circle cx="6" cy="6" r="1.6" />
-    </g>
+const Diamond = ({ color }: { color: string }) => (
+  <svg width="6" height="6" viewBox="0 0 6 6" className="mx-4 flex-shrink-0">
+    <path d="M3 0L6 3L3 6L0 3Z" fill={color} />
   </svg>
 );
 
+const TICKER_REPEATS = 6;
+
 export default function Ticker({ items, bg, color, duration = 24 }: TickerProps) {
-  const repeated = [...items, ...items];
+  const repeated = Array.from({ length: TICKER_REPEATS }).flatMap(() => items);
 
   return (
     <div
-      className="overflow-hidden py-2.5 flex items-center rounded-[32px]"
-      style={{ backgroundColor: bg }}
+      className="overflow-hidden py-2.5 flex items-center"
+      style={{ backgroundColor: bg, borderRadius: "4px" }}
     >
       <motion.div
         className="flex items-center whitespace-nowrap"
-        animate={{ x: ["0%", "-50%"] }}
+        animate={{ x: ["0%", `-${100 / TICKER_REPEATS}%`] }}
         transition={{ duration, ease: "linear", repeat: Infinity }}
       >
         {repeated.map((item, i) => (
           <span key={i} className="flex items-center">
             <span
-              className="text-[15px] font-semibold tracking-wide uppercase"
-              style={{ color }}
+              className="text-[15px] font-semibold tracking-widest uppercase"
+              style={{ color, fontFamily: "var(--font-mono)" }}
             >
               {item}
             </span>
-            <Flower color={color} />
+            <Diamond color={color} />
           </span>
         ))}
       </motion.div>

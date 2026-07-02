@@ -1,16 +1,20 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-cream: #f4e9e1;
-  --color-blue-nav: #1a3688;
-  --color-yellow-nav: #f5c500;
-  --color-orange-nav: #f04a00;
-  --color-green-nav: #00c95a;
-  --color-purple-cta: #7a3cf0;
-  --color-yellow-loc: #f5c000;
-  --color-red-nl: #e01f26;
-  --font-body: var(--font-dm-sans), "DM Sans", Arial, sans-serif;
-  --font-display: var(--font-jakarta), "Plus Jakarta Sans", "Arial Black", sans-serif;
+  --color-bg: #0a0a0a;
+  --color-surface: #111111;
+  --color-surface-2: #141414;
+  --color-surface-3: #1a1a1a;
+  --color-accent: #9c1c1c;
+  --color-accent-dim: rgba(156, 28, 28, 0.12);
+  --color-wine: #3c1010;
+  --color-wine-border: rgba(150, 40, 40, 0.25);
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-text: #f0f0f0;
+  --color-text-muted: #888888;
+  --font-body: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-display: var(--font-syne), "Syne", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
 }
 
 html {
@@ -20,9 +24,6 @@ html {
   scroll-padding-top: 12px;
 }
 
-/* Below the lg breakpoint the desktop full-screen panels stack and grow with
-   their content, so the proximity scroll-snap fights natural scrolling — turn it
-   off and let sections flow. Desktop (>=1024px) keeps the snapping behaviour. */
 @media (max-width: 1023px) {
   html {
     scroll-snap-type: none;
@@ -30,9 +31,9 @@ html {
 }
 
 body {
-  background-color: #f4e9e1;
+  background-color: #0a0a0a;
   font-family: var(--font-body);
-  color: #000;
+  color: #f0f0f0;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

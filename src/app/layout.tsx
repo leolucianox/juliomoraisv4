@@ -1,24 +1,29 @@
 import type { Metadata } from "next";
-import { DM_Sans, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, Syne, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import SidebarNav from "@/components/sidebar-nav";
 
-const dmSans = DM_Sans({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-dm-sans",
-  weight: ["400", "500", "700"],
+  variable: "--font-inter",
+  weight: ["400", "500"],
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
+const syne = Syne({
   subsets: ["latin"],
-  variable: "--font-jakarta",
+  variable: "--font-syne",
   weight: ["700", "800"],
 });
 
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  weight: ["400"],
+});
+
 export const metadata: Metadata = {
-  title: "Round — Unique Student Homes",
-  description:
-    "All-inclusive student accommodation with everything you need to live, study and connect.",
+  title: "Julio Morais — Tatuador Old School & Black Work | São Paulo",
+  description: "Julio Morais é tatuador em São Paulo, especialista em old school e black work. 8 anos de estrada, traço firme e preto absoluto.",
 };
 
 export default function RootLayout({
@@ -27,7 +32,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${plusJakarta.variable}`}>
+    <html lang="en" className={`${inter.variable} ${syne.variable} ${jetbrainsMono.variable}`}>
       <body>
         <SidebarNav />
         <div className="ml-0 lg:ml-[232px]">{children}</div>
